@@ -1,0 +1,8 @@
+* branch.m2m
+* Test branches: skip negative path
+main LDA 5
+  CPA 3
+  BNT ok
+  LDA -1
+  ok
+  STP 0
