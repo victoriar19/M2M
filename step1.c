@@ -14,8 +14,10 @@ typedef enum {
 } ModeOperande;
 
 static const char *const OPD_STR[] = {
-  [OPD_AUCUN] = "", [OPD_DIRECT]= "&",
-  [OPD_INDIRECT] = "*", [OPD_INDEXE]= "#" 
+  [OPD_AUCUN] = "", 
+  [OPD_DIRECT]= "&",
+  [OPD_INDIRECT] = "*", 
+  [OPD_INDEXE]= "#" 
 };
 
 
@@ -29,8 +31,6 @@ typedef enum {
   MNEMONIQUE_COUNT // Nombre de mnémonique
 } Mnemonique;
 
-
-// Pb avec les valeurs ici :
 
 static const char *const MNEMONIQUE_STR[] = {
   "LDA", "STA", "ADA", "SBA", 
@@ -61,11 +61,20 @@ Binaire_Instr  read_binaire_instr (int16_t test_instruction){
   return res;
 }
 
+Binaire_Instr print_str_binaire(int16_t test_instruction){
+  Binaire_Instr res = read_binaire_instr(test_instruction);
+
+  printf("valeur=%d, adressage=%s, mnemonique=%s\n", res.valeur, OPD_STR[res.operande], MNEMONIQUE_STR[res.mnemonique]);
+}
+
 
 int main(){
-  int16_t test_instruction = 0b0000001000000001;
-  Binaire_Instr res = read_binaire_instr(test_instruction);
-  printf("valeur=%d, operande=%d, mnemonique=%d\n", res.valeur, res.operande, res.mnemonique);
+  int16_t test_instruction = 0x0280;
+  print_str_binaire(test_instruction);
   return 0;
 }
 
+
+
+
+//Rajouter la gestion d'erreur avec des "????""
