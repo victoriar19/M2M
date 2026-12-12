@@ -4,5 +4,4 @@ main LDA 5
   CPA 3
   BNT ok
   LDA -1
-  ok
-  STP 0
+ok STP 0
