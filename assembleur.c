@@ -386,9 +386,10 @@ Instr_binaire * instruction_to_instruction_binaire (Instr * instruction){
     // NOTE : Gestion des variables !!!!!
     value_int = add_variable(value);
     // error("ERROR : Label not suported");
-  } else {
-    error("ERROR : value error");
-  }
+  } else 
+  // {
+  //   error("ERROR : value error");
+  // }
   // TODO : si faux aller chercher dans la table des symbole
   // Si pas dans la table des symboles c'est une variables et faut
   // mettre l'adresse de la variable
