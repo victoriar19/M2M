@@ -592,7 +592,7 @@ int main (){
   // ---------------------------------------------------------
   // TODO : Vérifier que la taille de la memoire ne dépasse pas 512 mots
   char * file_name = "exemples/addition_variable.m2m";
-  char * file_name_binaire = "binaires/addition_variable.m2m";
+  char * file_name_binaire = "binaires/addition_variable";
   list_instr * programme = parse_file(file_name);
   printf("\n\n%s Programme %s\n ", separateur_str,separateur_str);
   print_list_instructions(programme);

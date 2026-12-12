@@ -3,17 +3,15 @@
 #include <string.h>
 #include <ctype.h>
 #include <stdbool.h>
+#include <stdint.h>
 
 typedef enum {
 	OPD_AUCUN,
-	// OPD_VALEUR,
 	OPD_DIRECT,
 	OPD_INDIRECT,
 	OPD_INDEXE,
   OPD_COUNT
 } ModeOperande;
-
-
 
 typedef enum {
 	LDA, STA, ADA, SBA,
@@ -55,8 +53,8 @@ typedef struct table {
   struct table *next;
 }table_symbole;
 
-bool is_alnum_chaine (const char * chaine);
-int chaine_alnum_to_int (const char * chaine);
+bool is_digit_chaine (const char * chaine);
+int chaine_digit_to_int (char * chaine);
 list_instr * add_instruction (list_instr *instructions, Instr *instr);
 void print_liste_intr (list_instr *instructions);
 void print_instruction_binaire (Instr_binaire *instr);
@@ -184,8 +182,8 @@ Instr_binaire * instr_to_instr_binaire (Instr * instr){
   // convertion de value en int ou remplacement du label
   int16_t value; 
   // Corriger vérifier que c num
-  if (is_alnum_chaine(instr->value)){
-    value = (int16_t)chaine_alnum_to_int(instr->value);
+  if (is_digit_chaine(instr->value)){
+    value = (int16_t)chaine_digit_to_int(instr->value);
   }else {
     //Gestion des labels des directives
   }
@@ -197,7 +195,7 @@ Instr_binaire * instr_to_instr_binaire (Instr * instr){
   return instr_binaire;
 }
 
-bool is_alnum_chaine (const char * chaine){
+bool is_digit_chaine (const char * chaine){
   // Vérifie que la chaine est bien composé de terme alphanumérique
   if (chaine == NULL || *chaine=='\0'){
     return false;
@@ -208,22 +206,32 @@ bool is_alnum_chaine (const char * chaine){
   }
 
   for (;chaine[i] != '\0';i++){
-    if (!isalnum((char)chaine[i])){
+    if (!isdigit((char)chaine[i])){
       return false;
     }
   }
   return true;
 }
 
-int chaine_alnum_to_int (const char * chaine){
+int chaine_digit_to_int (char * chaine){
   if (chaine == NULL || *chaine == '\0'){
     return 0;
   }
   int n = 0;
 
+  if ((char)chaine[0]==(char)'-' && (char)chaine[1]!=(char)'\0'){
+    memmove(chaine, chaine + 1, strlen(chaine));
+    if (sscanf(chaine, "%d", &n)){
+      int16_t masque = 0b111111111;
+      int16_t compl = (n ^ masque) + 0b1;
+      printf("n : %b\n masque : %b \n complément à 2 : %b\n",n,masque,compl);
+      return compl;
+    }
+  }
+
   if (sscanf(chaine, "%d", &n) == 1) {
     return n;
-  }       
+  }
   printf("Conversion impossible\n");
   return -1;
   
@@ -270,7 +278,9 @@ void print_liste_instr_binaire(list_instr_binaire *l) {
 
 void print_instruction_binaire (Instr_binaire *instr){
   if (instr == NULL)return ;
-  printf("%09b%02b%05b",instr->value,instr->mode,instr->mnemonique);
+  printf("%09b\n",instr->value);
+  // int16_t n = instr->value & 0b0000000111111111;
+  printf("%09b%02b%05b\n",instr->value,instr->mode,instr->mnemonique);
 }
 
 list_instr * read_file (char *file_name){
@@ -312,7 +322,7 @@ int main () {
   // Instr * instr = read_instr(line);
   // print_instruction(instr);
   //chaine_alnum_to_int("-12");
-  char line[] = " ADA 3";
+  char line[] = " LDA -5";
   Instr *i = read_instr(line);
   Instr_binaire *b = instr_to_instr_binaire(i);
   print_instruction_binaire(b);

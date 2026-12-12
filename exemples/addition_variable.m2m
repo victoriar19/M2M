@@ -1,0 +1,6 @@
+main  LDA 10
+  STA &x
+  LDA &x
+  ADA 10
+  STA &x
+  STP 0
