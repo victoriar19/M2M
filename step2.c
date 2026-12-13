@@ -12,8 +12,8 @@
 // #define FLAG_N 0x8000
 // #define FLAG_Z 0x4000
 
-char * separateur_str = "----------------------";
-int nb_instruction = 0;
+char * separateur_str_s = "----------------------";
+int nb_instruction_binaire = 0;
 
 //typedef struct {
 //   int16_t memoire[TAILLE_MEMOIRE];
@@ -49,7 +49,7 @@ M2M * read_file (char * file_name){
     uint16_t mot = (uint16_t)((octets[0] << 8) | octets[1]);  // big-endian
     printf("0x%04X\n", (unsigned)mot);
     processeur->memoire[i] = mot;
-    nb_instruction ++;
+    nb_instruction_binaire ++;
     Binaire_Instr * instruction = read_binaire_instr(mot);
     print_str_binaire(instruction);
     i ++;
@@ -61,15 +61,15 @@ M2M * read_file (char * file_name){
 
 void print_processeur(M2M * processeur){
   // Affiche la memoire
-  printf("%s Instruction %s\n",separateur_str,separateur_str);
-  for (int i = 0; i < nb_instruction; i++){
-    printf("0x%04X\n", (int16_t)processeur->memoire[i]);
+  printf("%s Instruction %s\n",separateur_str_s,separateur_str_s);
+  for (int i = 0; i < nb_instruction_binaire; i++){
+    printf("0x%04X\n", (int16_t)processeur->memoire[i] & 0x0FFFF);
   }
   
   // Affiche les états des registres
-  printf("%s Registre %s\n", separateur_str,separateur_str);
+  printf("%s Registre %s\n", separateur_str_s,separateur_str_s);
   printf("IR = %d\n",processeur->IR);
-  printf("ACC = %d \n",processeur->ACC);
+  printf("ACC = %b \n",processeur->ACC);
   printf("XR = %d \n",processeur->XR);
   printf("SR = %d \n",processeur->SR);
 }

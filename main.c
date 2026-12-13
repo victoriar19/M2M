@@ -10,6 +10,13 @@ int main(int argc, char *argv[]){
     }
     char * file_name_assembleur = argv[1];
     char * file_name_binaire = argv[2];
+    printf("\n\n----------------------------------------------------------");
+    printf("\n----------------------- ASSEMBLEUR -----------------------");
+    printf("\n----------------------------------------------------------\n");
+ 
     assembleur(file_name_assembleur,file_name_binaire);
+    printf("\n\n----------------------------------------------------------");
+    printf("\n----------------------- SIMULATEUR -----------------------");
+    printf("\n----------------------------------------------------------\n");
     simulateur(file_name_binaire);
 }
