@@ -65,7 +65,7 @@ const int LEN_VARIABLE = 9;
 int nb_variable = 0;
 int nb_instruction = 0;
 int nb_symboles = 0;
-const char * separateur_str = "----------------------";
+char *separateur_str = "----------------------";
 // #define ODP_INVALIDE (-1)
 // #define INT_TO_LARGE (-256)
 
@@ -582,14 +582,7 @@ void print_table_symboles (table_symbole * table){
   }
 }
 
-
-
-int main (){
-  // Fonction à décommenter pour faire l'ensemble du programme
-  // ---------------------------------------------------------
-  // TODO : Vérifier que la taille de la memoire ne dépasse pas 512 mots
-  char * file_name = "exemples/addition_variable.m2m";
-  char * file_name_binaire = "binaires/addition_variable";
+void assembleur (char * file_name,char * file_name_binaire){
   list_instr * programme = parse_file(file_name);
   printf("\n\n%s Programme %s\n ", separateur_str,separateur_str);
   print_list_instructions(programme);
@@ -597,30 +590,45 @@ int main (){
   write_binaire(binaire, file_name_binaire);
   print_table_symboles(table);
   print_info_prog();
-
-
-  
-  // char * chaine = "250";
-  // to_int(chaine);// printf("bool : %d",is_chaine_digit(chaine));
-
-
-
-  // char line1[256] = " LDA &5";
-  // Instr * instruction = parse_instruction(line1);
-  // print_instruction(instruction);
-  //
-  // Instr_binaire * instruction_binaire = instruction_to_instruction_binaire (instruction);
-  // print_instruction_binaire(instruction_binaire);
-  // printf("\n binaire : %16b",instruction_binaire_to_int(instruction_binaire));
-  
-  // Table des symboles
-  // add_label("main");
-  // numero_instruction ++;
-  // add_label("five");
-  // numero_instruction ++;
-  // print_symbole(table);
-  // print_table_symboles(table);
-  // printf("\nvalue : %d",value_symbole("bleu"));
-  // char * str = "main";
-  // printf("\ntaille chaine : %d",strlen(str));
 }
+
+// int main (){
+//   // Fonction à décommenter pour faire l'ensemble du programme
+//   // ---------------------------------------------------------
+//   // TODO : Vérifier que la taille de la memoire ne dépasse pas 512 mots
+//   char * file_name = "exemples/addition_variable.m2m";
+//   char * file_name_binaire = "binaires/addition_variable";
+//   list_instr * programme = parse_file(file_name);
+//   printf("\n\n%s Programme %s\n ", separateur_str,separateur_str);
+//   print_list_instructions(programme);
+//   list_instr_binaire * binaire = programme_to_binaire(programme);
+//   write_binaire(binaire, file_name_binaire);
+//   print_table_symboles(table);
+//   print_info_prog();
+
+
+  
+//   // char * chaine = "250";
+//   // to_int(chaine);// printf("bool : %d",is_chaine_digit(chaine));
+
+
+
+//   // char line1[256] = " LDA &5";
+//   // Instr * instruction = parse_instruction(line1);
+//   // print_instruction(instruction);
+//   //
+//   // Instr_binaire * instruction_binaire = instruction_to_instruction_binaire (instruction);
+//   // print_instruction_binaire(instruction_binaire);
+//   // printf("\n binaire : %16b",instruction_binaire_to_int(instruction_binaire));
+  
+//   // Table des symboles
+//   // add_label("main");
+//   // numero_instruction ++;
+//   // add_label("five");
+//   // numero_instruction ++;
+//   // print_symbole(table);
+//   // print_table_symboles(table);
+//   // printf("\nvalue : %d",value_symbole("bleu"));
+//   // char * str = "main";
+//   // printf("\ntaille chaine : %d",strlen(str));
+// }

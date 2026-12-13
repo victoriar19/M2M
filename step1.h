@@ -3,34 +3,35 @@
 
 #include <stdbool.h>   
 #include <stdint.h>
+#include "assembleur.h"
 // -----------------------------
 // Les catalogues de codes
 // ----------------------------
-typedef enum {
-	OPD_AUCUN,
-	OPD_DIRECT,
-	OPD_INDIRECT,
-	OPD_INDEXE,
-  MODE_COUNT
-} ModeOperande;
+// typedef enum {
+// 	OPD_AUCUN,
+// 	OPD_DIRECT,
+// 	OPD_INDIRECT,
+// 	OPD_INDEXE,
+//   OPD_COUNT
+// } ModeOperande;
 
-typedef enum {
-	LDA, STA, ADA, SBA,
-	LDX, STX,	ADX, SBX,
-	CPA, CPX,
-	BRI, BZT, BZF, BNT, BNF,
-	INP, OUT,
-	STP,
-  MNEMONIQUE_COUNT // Nombre de mnémonique
-} Mnemonique;
+// typedef enum {
+// 	LDA, STA, ADA, SBA,
+// 	LDX, STX,	ADX, SBX,
+// 	CPA, CPX,
+// 	BRI, BZT, BZF, BNT, BNF,
+// 	INP, OUT,
+// 	STP,
+//   MNEMONIQUE_COUNT // Nombre de mnémonique
+// } Mnemonique;
 
 #define TOUS        { true,  true,  true,  true  }
 #define SANS_IMM    { false, true,  true,  true  }
 #define IMM_SEUL    { true,  false, false, false }
 
-extern const char *const OPD_STR[MODE_COUNT];
-extern const char *const MNEMONIQUE_STR[MNEMONIQUE_COUNT];
-extern const bool MODE_AUTORISE[MNEMONIQUE_COUNT][MODE_COUNT];
+// extern const char *const OPD_STR[OPD_COUNT];
+// extern const char *const MNEMONIQUE_STR[MNEMONIQUE_COUNT];
+extern const bool MODE_AUTORISE[MNEMONIQUE_COUNT][OPD_COUNT];
 
 typedef struct {
   int16_t valeur;

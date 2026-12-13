@@ -11,6 +11,8 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+char * separateur_str;
+int nb_instruction;
 #define ODP_INVALIDE (-1)
 #define INT_TO_LARGE (-256)
 // Définition des types
@@ -145,5 +147,6 @@ table_symbole *add_symbole (table_symbole * table, char * symbole, int value);
 void print_symbole (table_symbole * symbole);
 void print_table_symboles (table_symbole * table);
 
-
+void assembleur (char * file_name,char * file_name_binaire);
+ 
 #endif

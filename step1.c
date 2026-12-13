@@ -16,12 +16,12 @@
 //   MODE_COUNT
 // } ModeOperande;
 
-const char *const OPD_STR[] = {
-  [OPD_AUCUN] = "", 
-  [OPD_DIRECT]= "&",
-  [OPD_INDIRECT] = "*", 
-  [OPD_INDEXE]= "#" 
-};
+// const char *const OPD_STR[] = {
+//   [OPD_AUCUN] = "", 
+//   [OPD_DIRECT]= "&",
+//   [OPD_INDIRECT] = "*", 
+//   [OPD_INDEXE]= "#" 
+// };
 
 
 // typedef enum {
@@ -34,21 +34,21 @@ const char *const OPD_STR[] = {
 //   MNEMONIQUE_COUNT // Nombre de mnémonique
 // } Mnemonique;
 //
-const char *const MNEMONIQUE_STR[] = {
-  "LDA", "STA", "ADA", "SBA", 
-  "LDX", "STX", "ADX", "SBX",
-  "CPA", "CPX",
-  "BRI", "BZT", "BZF", "BNT", "BNF",
-  "INP", "OUT", 
-  "STP"
-};
+// const char *const MNEMONIQUE_STR[] = {
+//   "LDA", "STA", "ADA", "SBA", 
+//   "LDX", "STX", "ADX", "SBX",
+//   "CPA", "CPX",
+//   "BRI", "BZT", "BZF", "BNT", "BNF",
+//   "INP", "OUT", 
+//   "STP"
+// };
 
 
 // #define TOUS        { true,  true,  true,  true  }
 // #define SANS_IMM    { false, true,  true,  true  }
 // #define IMM_SEUL    { true,  false, false, false }
 
-const bool MODE_AUTORISE[MNEMONIQUE_COUNT][MODE_COUNT] = {
+const bool MODE_AUTORISE[MNEMONIQUE_COUNT][OPD_COUNT] = {
     [LDA] = TOUS, [STA] = SANS_IMM, [ADA] = TOUS, [SBA] = TOUS,
     [LDX] = TOUS, [STX] = SANS_IMM, [ADX] = TOUS, [SBX] = TOUS,
     [CPA] = TOUS, [CPX] = TOUS,
