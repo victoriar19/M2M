@@ -3,6 +3,9 @@
 
 ## SIMULATEUR
 
+
+
+
 ---
 
 ## ASSEMBLEUR
@@ -34,3 +37,9 @@ Les symboles sont en adresse **absolu** dans le binaire.
 ### Binaire
 
 Notation utilisé : **Big endian**
+
+## Comment exécuter le programme ? 
+
+gcc main.c assembleur.c step1.c step2.c step4.c -o main
+
+./main exemples/(fichier au choix) binaires/addition.m2m-be.bin

@@ -54,5 +54,7 @@ Binaire_Instr  * read_binaire_instr (int16_t instruction);
 void print_str_binaire(Binaire_Instr * instruction);
 // Vérifie mode adressage
 bool mode_adressage_autorise (Binaire_Instr * instruction);
+int16_t complement_deux_inverse (int16_t i);
+
 
 #endif

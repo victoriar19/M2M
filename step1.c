@@ -98,13 +98,21 @@ Binaire_Instr  * read_binaire_instr (int16_t instruction){
   }
   return res;
 }
+int16_t complement_deux_inverse (int16_t i){
+  return (int16_t)(i - 1) ^ 0xFFFF;
+}
 
 void print_str_binaire(Binaire_Instr * instruction){
-  printf("Instruction : valeur=%b, mode=%s, mnemonique=%s\n", 
-         instruction->valeur, 
-         OPD_STR[instruction->mode], 
-         MNEMONIQUE_STR[instruction->mnemonique]
-         );
+  // printf("Instruction : valeur=%b, mode=%s, mnemonique=%s\n", 
+  //        instruction->valeur, 
+  //        OPD_STR[instruction->mode], 
+  //        MNEMONIQUE_STR[instruction->mnemonique]
+  //        );
+  int16_t valeur = instruction->valeur;
+  if (valeur & 0x00100){
+    valeur = -((valeur - 1)^0x00FF);
+  }
+  printf(" %s %c%d",MNEMONIQUE_STR[instruction->mnemonique],(char)OPD_STR[instruction->mode][0],valeur);
 }
 
 bool mode_adressage_autorise (Binaire_Instr * instruction){

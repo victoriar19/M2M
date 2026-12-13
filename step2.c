@@ -63,7 +63,10 @@ void print_processeur(M2M * processeur){
   // Affiche la memoire
   printf("%s Instruction %s\n",separateur_str_s,separateur_str_s);
   for (int i = 0; i < nb_instruction_binaire; i++){
-    printf("0x%04X\n", (int16_t)processeur->memoire[i] & 0x0FFFF);
+    printf("0x%04X  :  ", (int16_t)processeur->memoire[i] & 0x0FFFF);
+    Binaire_Instr * instr_bin = read_binaire_instr((int16_t)processeur->memoire[i] & 0x0FFFF);
+    print_str_binaire(instr_bin);
+    printf("\n");
   }
   
   // Affiche les états des registres
