@@ -6,7 +6,7 @@ L'objectif de ce projet était de simuler un microprocesseur M2M avec 2 outils :
 
 1- Le Simulateur :
 
-Il charge un binaire puis exécute les instructions. Il suit également la notation big-endian.
+Il charge un binaire puis exécute les instructions. Il suit la notation big-endian.
 
 2- L'Assembleur :
 
@@ -17,7 +17,7 @@ Il traduit un fichier texte en binaire. Et l'écrit dans un fichier en suivant l
 ## Comment exécuter le programme ? 
 
 ```bash
-gcc main.c assembleur.c step1.c step2.c step4.c -o main
+gcc main.c assembleur.c step1.c step2.c -o main
 ```
 
 ```bash
