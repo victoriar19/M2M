@@ -215,6 +215,9 @@ Instr * parse_instruction (char line[256]){
   ModeOperande mode = parse_mode_adressage(operande_char);
   // printf("DEBUG : code mode = %d\n mode = %c",mode,OPD_STR[mode]);
   char * value_char = strtok(strdup(operande_char),OPD_STR[mode]);
+  if (value_char[0] == '\0' || value_char==NULL){
+    error("err missing value ");
+  }
 
   // Déclaration et affectation de Instr
   Instr * instruction = malloc(sizeof(Instr));
@@ -293,7 +296,7 @@ void print_instruction (Instr * instruction){
  *
  *  */
 list_instr * parse_file (char * file_name){
-  list_instr *programme;
+  list_instr *programme = NULL;
   FILE *fp;
   if ( (fp = fopen(file_name, "r")) == NULL) {
     perror(file_name);
@@ -382,7 +385,7 @@ Instr_binaire * instruction_to_instruction_binaire (Instr * instruction){
     // NOTE : Gestion des variables !!!!!
     value_int = add_variable(value);
     // error("ERROR : Label not suported");
-  } else 
+  }  
   // {
   //   error("ERROR : value error");
   // }
@@ -477,9 +480,7 @@ list_instr_binaire * programme_to_binaire (list_instr * liste_instructions){
     liste_instructions_binaires = add_instruction_binaire(liste_instructions_binaires,instruction_binaire);
   }
   print_list_instructions_binaire(liste_instructions_binaires);
-  int taille_variable = LEN_MOT * MAX_NB_MOTS;
-  int taille_variable_utilise = LEN_MOT * nb_instruction + LEN_VARIABLE * nb_variable;
-  if (taille_variable_utilise >= taille_variable) error("ERROR : Programme out of memory");
+  if (nb_instruction + nb_variable > MAX_NB_MOTS) error("ERROR : Programme out of memory");
   return liste_instructions_binaires;
 }
 // NOTE : Utilisation du big endian !!!!
@@ -524,15 +525,15 @@ bool write_instruction ( FILE *f, uint16_t instruction){
 // NOTE : adressage absolue des symboles 
 void add_label(char *label){
   if (strlen(label) > 4) error("ERROR : Label too large max len 4");
-  table = add_symbole(table, label, numero_instruction* LEN_MOT);
+  table = add_symbole(table, label, numero_instruction);
 }
 // add_variable
 // Retourne la valeur de l'addresse de la de la variables
 // et l'ajoute à la table des symboles
 int add_variable (char * variable){
-  int adresse = LEN_MOT * nb_instruction + LEN_VARIABLE * nb_variable;
+  int adresse = nb_instruction + nb_variable;
   // printf("DEBUG : %d * %d + %d * %d", LEN_MOT, nb_instruction, LEN_VARIABLE,nb_variable);
-  if (adresse < -255 && adresse > 255)error("ERROR : Addresse too large");
+  if (adresse > MAX_NB_MOTS)error("ERROR : Addresse too large");
   table = add_symbole(table, strdup(variable),adresse);
   nb_variable ++;
   return adresse;
@@ -546,7 +547,7 @@ int value_symbole (char *symbole){
   table_symbole * tmp = table;
   for (;tmp != NULL; tmp = tmp->next){
     if (strcmp(tmp->symbole, symbole) == 0){
-      if (tmp->value > 255 && tmp->value < -255) error("ERROR : Value symbole too large");
+      if (tmp->value > 255 || tmp->value < -255) error("ERROR : Value symbole too large");
       return tmp->value;
     }
   }

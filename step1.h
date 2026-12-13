@@ -39,7 +39,7 @@ typedef struct {
   int8_t  mnemonique;
 } Binaire_Instr;
 
-#define MASQUE_VALEUR 0xFF80
+#define MASQUE_VALEUR 0x0FF80
 #define MASQUE_MODE 0x0060
 #define MASQUE_MNEMONIQUE 0x001F
 

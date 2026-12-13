@@ -11,8 +11,8 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-char * separateur_str;
-int nb_instruction;
+// char * separateur_str;
+// int nb_instruction;
 #define ODP_INVALIDE (-1)
 #define INT_TO_LARGE (-256)
 // Définition des types
