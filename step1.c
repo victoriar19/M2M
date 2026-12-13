@@ -100,7 +100,7 @@ Binaire_Instr  * read_binaire_instr (int16_t instruction){
 }
 
 void print_str_binaire(Binaire_Instr * instruction){
-  printf("valeur=%b, mode=%s, mnemonique=%s\n", 
+  printf("Instruction : valeur=%b, mode=%s, mnemonique=%s\n", 
          instruction->valeur, 
          OPD_STR[instruction->mode], 
          MNEMONIQUE_STR[instruction->mnemonique]
@@ -115,13 +115,13 @@ bool mode_adressage_autorise (Binaire_Instr * instruction){
 
 
 
-int main(){
-  int16_t instruction_binaire = 0x0485;//0x02d8;//0x0485;//0xFD80;//0x0280;
-  Binaire_Instr * instruction = read_binaire_instr(instruction_binaire);
-  print_str_binaire(instruction);
-  
-  return 0;
-}
+// int main(){
+//   int16_t instruction_binaire = 0x0485;//0x02d8;//0x0485;//0xFD80;//0x0280;
+//   Binaire_Instr * instruction = read_binaire_instr(instruction_binaire);
+//   print_str_binaire(instruction);
+//
+//   return 0;
+// }
 
 
 
