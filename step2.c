@@ -47,11 +47,11 @@ M2M * read_file (char * file_name){
   int i = 0;
   while (fread(octets, 1, 2, f) == 2) {
     uint16_t mot = (uint16_t)((octets[0] << 8) | octets[1]);  // big-endian
-    printf("0x%04X\n", (unsigned)mot);
+    // printf("0x%04X\n", (unsigned)mot);
     processeur->memoire[i] = mot;
     nb_instruction_binaire ++;
     Binaire_Instr * instruction = read_binaire_instr(mot);
-    print_str_binaire(instruction);
+    // print_str_binaire(instruction);
     i ++;
   }
 
@@ -61,7 +61,7 @@ M2M * read_file (char * file_name){
 
 void print_processeur(M2M * processeur){
   // Affiche la memoire
-  printf("%s Instruction %s\n",separateur_str_s,separateur_str_s);
+  printf("%s Instructions %s\n",separateur_str_s,separateur_str_s);
   for (int i = 0; i < nb_instruction_binaire; i++){
     printf("0x%04X  :  ", (int16_t)processeur->memoire[i] & 0x0FFFF);
     Binaire_Instr * instr_bin = read_binaire_instr((int16_t)processeur->memoire[i] & 0x0FFFF);
@@ -70,11 +70,36 @@ void print_processeur(M2M * processeur){
   }
   
   // Affiche les états des registres
-  printf("%s Registre %s\n", separateur_str_s,separateur_str_s);
+  printf("%s Registres %s\n", separateur_str_s,separateur_str_s);
   printf("IR = %d\n",processeur->IR);
-  printf("ACC = %b \n",processeur->ACC);
+  printf("ACC = 0b%b \n",processeur->ACC);
   printf("XR = %d \n",processeur->XR);
   printf("SR = %d \n",processeur->SR);
+  
+
+  printf("%s Détailles SR %s\n", separateur_str_s,separateur_str_s);
+  printf("CP = %d\n",processeur->SR & MASQUE_PC);
+  printf("FLAG N = %d\n",processeur->SR & FLAG_N);
+  printf("FLAG Z = %d\n",processeur->SR & FLAG_Z);
+
+}
+void print_processeur_status (M2M * processeur, Binaire_Instr * instruction){
+  printf("\nÉtat processeur à l'instruction '0x%04X' -> ", processeur->IR & 0x0FFFF);
+  print_str_binaire(instruction);
+  printf(" : \n");
+  printf("Registres :\n");
+  printf("IR = %d, ",processeur->IR);
+  printf("ACC = 0b%b, ",processeur->ACC);
+  printf("XR = %d, ",processeur->XR);
+  printf("SR = %d",processeur->SR);
+  
+
+  printf("\nDétailles SR :\n");
+  printf("CP = %d, ",processeur->SR & MASQUE_PC);
+  printf("FLAG N = %d, ",processeur->SR & FLAG_N);
+  printf("FLAG Z = %d\n",processeur->SR & FLAG_Z);
+
+
 }
 
 
@@ -103,16 +128,17 @@ int valeur_operande(M2M * processeur, Binaire_Instr * instruction){
 
 void executer_etape(M2M * processeur){
   //Copier le mot lu à l’adresse pointée par PC dans IR
-  processeur->IR=processeur->memoire[((processeur->SR) & MASQUE_PC)/16];
+  processeur->IR=processeur->memoire[((processeur->SR) & MASQUE_PC)/2];
   //Décoder l'instruction
   Binaire_Instr * instruction = read_binaire_instr(processeur->IR);
   //Incrémenter le PC
-  processeur->SR = processeur->SR+16;
   // Résoudre la valeur effective de l'opérande : 
   int16_t valeur = valeur_operande(processeur, instruction);
   //printf("valeur = %d\n", valeur);
   //Exécution de l'instruction
+  print_processeur_status(processeur, instruction);
   execute_instruction(processeur,(Mnemonique) instruction->mnemonique, valeur);
+  processeur->SR = processeur->SR+2;
 }
 
 

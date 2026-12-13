@@ -110,7 +110,8 @@ void print_str_binaire(Binaire_Instr * instruction){
   //        );
   int16_t valeur = instruction->valeur;
   if (valeur & 0x00100){
-    valeur = -((valeur - 1)^0x00FF);
+    valeur = -((valeur - 1)^0x01FF);
+    //printf("valeur - 1 = %b",valeur-1)
   }
   printf(" %s %c%d",MNEMONIQUE_STR[instruction->mnemonique],(char)OPD_STR[instruction->mode][0],valeur);
 }
