@@ -40,7 +40,7 @@ void lire_fichier(FILE * fichier_binaire){
 
 // Lecture du fichier
 void read_file (char * file_name){
-  int16_t memoire[512];
+  // int16_t memoire[512];
   FILE *f = fopen(file_name, "rb");
   if (f == NULL) {
       perror("fopen");
@@ -50,13 +50,13 @@ void read_file (char * file_name){
   }
 
   uint16_t mot;
-  int i = 0;
+  // int i = 0;
   while (fread(&mot, sizeof mot, 1, f) == 1) {
     printf("0x%04X\n", (unsigned)mot);
-    memoire[i] = mot;
-    // Binaire_Instr * instruction = read_binaire_instr(mot);
-    // print_str_binaire(instruction);
-    i ++;
+    // memoire[i] = mot;
+    Binaire_Instr * instruction = read_binaire_instr(mot);
+    print_str_binaire(instruction);
+    // i ++;
       /* ensuite : read_binaire_instr((int16_t)mot); */
   }
 

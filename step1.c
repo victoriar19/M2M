@@ -3,7 +3,7 @@
 #include <string.h>
 #include <stdint.h>
 #include <stdbool.h>
-
+#include "step1.h"
 // -----------------------------
 // Les catalogues de codes
 // ----------------------------
@@ -16,7 +16,7 @@
 //   MODE_COUNT
 // } ModeOperande;
 
-static const char *const OPD_STR[] = {
+const char *const OPD_STR[] = {
   [OPD_AUCUN] = "", 
   [OPD_DIRECT]= "&",
   [OPD_INDIRECT] = "*", 
@@ -34,7 +34,7 @@ static const char *const OPD_STR[] = {
 //   MNEMONIQUE_COUNT // Nombre de mnémonique
 // } Mnemonique;
 //
-static const char *const MNEMONIQUE_STR[] = {
+const char *const MNEMONIQUE_STR[] = {
   "LDA", "STA", "ADA", "SBA", 
   "LDX", "STX", "ADX", "SBX",
   "CPA", "CPX",
