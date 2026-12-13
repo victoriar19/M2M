@@ -151,6 +151,8 @@ void print_symbole (table_symbole * symbole);
 void print_table_symboles (table_symbole * table);
 
 
+void assembleur (char * file_name_m2m, char * file_name_binaire);
+
 // bool is_digit_chaine (const char * chaine);
 // int chaine_digit_to_int (char * chaine);
 // list_instr * add_instruction (list_instr *instructions, Instr *instr);
@@ -386,7 +388,7 @@ Instr_binaire * instruction_to_instruction_binaire (Instr * instruction){
     // NOTE : Gestion des variables !!!!!
     value_int = add_variable(value);
     // error("ERROR : Label not suported");
-  } else 
+  } 
   // {
   //   error("ERROR : value error");
   // }
@@ -488,7 +490,8 @@ list_instr_binaire * programme_to_binaire (list_instr * liste_instructions){
 }
 // NOTE : Utilisation du big endian !!!!
 uint16_t instruction_binaire_to_int (Instr_binaire * instruction_binaire){
-  return (uint16_t)((((instruction_binaire->value | 0x000) & 0x1FF) << 7 )
+  print_instruction_binaire(instruction_binaire);
+  return ((((instruction_binaire->value | 0x000) & 0x1FF) << 7 )
   |(((instruction_binaire->mode | 0x0) & 0x3) << 5) 
   | (((instruction_binaire->mnemonique | 0x00) & 0x1F)));
 }
@@ -515,6 +518,7 @@ bool write_instruction ( FILE *f, uint16_t instruction){
   uint8_t bytes[2];
   bytes[0] = instruction >> 8 & 0xFF; // byte de poid faible
   bytes[1] = instruction & 0xFF; // byte de poid faible
+  printf("%b",instruction);
   return fwrite(bytes,1,2,f) == 2 ? 0 : -1;
 }
 
@@ -586,21 +590,43 @@ void print_table_symboles (table_symbole * table){
   }
 }
 
-
-
-int main (){
+void assembleur (char * file_name_m2m, char * file_name_binaire){
   // Fonction à décommenter pour faire l'ensemble du programme
   // ---------------------------------------------------------
   // TODO : Vérifier que la taille de la memoire ne dépasse pas 512 mots
-  char * file_name = "exemples/addition_variable.m2m";
-  char * file_name_binaire = "binaires/addition_variable";
-  list_instr * programme = parse_file(file_name);
+  // char * file_name = "exemples/addition.m2m";
+  // char * file_name_binaire = "binaires/addition";
+  list_instr * programme = parse_file(file_name_m2m);
   printf("\n\n%s Programme %s\n ", separateur_str,separateur_str);
   print_list_instructions(programme);
   list_instr_binaire * binaire = programme_to_binaire(programme);
   write_binaire(binaire, file_name_binaire);
   print_table_symboles(table);
   print_info_prog();
+}
+
+
+
+int main (int argc, char *argv[]){
+    if (argc == 3){
+    assembleur(argv[1],argv[2]);
+  }else {
+    printf("il manque un arguments");
+    return -1;
+  }
+  // Fonction à décommenter pour faire l'ensemble du programme
+  // ---------------------------------------------------------
+  // TODO : Vérifier que la taille de la memoire ne dépasse pas 512 mots
+  
+  // char * file_name = "exemples/addition.m2m";
+  // char * file_name_binaire = "binaires/addition";
+  // list_instr * programme = parse_file(file_name);
+  // printf("\n\n%s Programme %s\n ", separateur_str,separateur_str);
+  // print_list_instructions(programme);
+  // list_instr_binaire * binaire = programme_to_binaire(programme);
+  // write_binaire(binaire, file_name_binaire);
+  // print_table_symboles(table);
+  // print_info_prog();
 
 
   
