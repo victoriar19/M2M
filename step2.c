@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdint.h>
 #include <stdlib.h>
-// #include "step1.h"
+#include "step1.h"
 
 #define BUFFER 16
 #define TAILLE_MEMOIRE 512
@@ -39,7 +39,7 @@ void lire_fichier(FILE * fichier_binaire){
 }
 
 // Lecture du fichier
-int16_t read_file (char * file_name){
+void read_file (char * file_name){
   int16_t memoire[512];
   FILE *f = fopen(file_name, "rb");
   if (f == NULL) {
@@ -54,12 +54,14 @@ int16_t read_file (char * file_name){
   while (fread(&mot, sizeof mot, 1, f) == 1) {
     printf("0x%04X\n", (unsigned)mot);
     memoire[i] = mot;
+    // Binaire_Instr * instruction = read_binaire_instr(mot);
+    // print_str_binaire(instruction);
     i ++;
       /* ensuite : read_binaire_instr((int16_t)mot); */
   }
 
   fclose(f);
-  return memoire;
+  // return memoire;
 }
 
 int main() {
