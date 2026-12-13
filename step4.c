@@ -14,7 +14,6 @@ typedef enum {
 } ModeOperande;
 
 
-
 typedef enum {
 	LDA, STA, ADA, SBA,
 	LDX, STX,	ADX, SBX,
