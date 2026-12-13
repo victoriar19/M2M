@@ -124,6 +124,3 @@ bool mode_adressage_autorise (Binaire_Instr * instruction){
 // }
 
 
-
-
-//Rajouter la gestion d'erreur avec des "????""
